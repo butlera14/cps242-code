@@ -1,0 +1,22 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+    {% include 'includes/header.html' %}
+    <div class="text-container">
+
+        <head>
+            <title>Welcome to the Argi Rental System!</title>
+            <link rel="stylesheet" href="{% static 'assets/styles.css' %}">
+        </head>
+
+        <body>
+            <h1>Welcome to the Argi Rental System!</h1>
+            <img src="{% static 'assets/tractor.jpg' %}" class="center-img">
+
+            <p> Our mission is to provide high-quality rental services for a wide range of products, ensuring customer satisfaction and convenience. We offer a diverse selection of items to meet your needs, whether you're looking for tools, equipment, or recreational gear. Our team is dedicated to providing excellent service and ensuring your rental experience is seamless. Thank you for choosing the Argi Rental System!</p>
+
+        </body>
+    </div>
+    {% include 'includes/footer.html' %}
+</html>
