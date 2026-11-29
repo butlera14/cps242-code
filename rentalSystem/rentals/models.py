@@ -9,7 +9,6 @@ class Equipment(models.Model):
     rentalPrice = models.DecimalField(max_digits=10, decimal_places=2)
     stockQuantity = models.PositiveIntegerField(default=0) # use stock to determine availability
  
-
 class Client (models.Model):
     name = models.CharField(max_length=100)
     email = models.EmailField()

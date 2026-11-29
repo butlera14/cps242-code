@@ -6,4 +6,6 @@ urlpatterns = [
     path('rental_checkout/', views.rental_checkout, name='rental_checkout'),
     path('rental_turnin/', views.rental_turnin, name='rental_turnin'),
     path('rental_inventory/', views.rental_inventory, name='rental_inventory'),
+    path('create_rental_equipment/', views.create_rental_equipment, name='create_rental_equipment'),
+    path('delete_equipment/<int:equipment_id>/', views.delete_equipment, name='delete_equipment'),
 ]

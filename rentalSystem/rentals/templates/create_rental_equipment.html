@@ -1,0 +1,44 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'assets/styles.css' %}">
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Create New Rental Equipment</title>
+    </head>
+
+    <body>
+        {% include 'includes/header.html' %}
+
+        <h1>New Rental Equipment</h1>
+
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+
+            <label>Name of Equipment:</label>
+            {{ form.name }}
+            {{ form.name.errors }}
+
+            <label>Item ID:</label>
+            {{ form.itemID }}
+            {{ form.itemID.errors }}
+
+            <label>Rental Price:</label>
+            {{ form.rentalPrice }}
+            {{ form.rentalPrice.errors }}
+
+            <label>Stock Quantity:</label>
+            {{ form.stockQuantity }}
+            {{ form.stockQuantity.errors }}
+
+            <button type="submit">Save</button>
+        </form>
+
+        <div class="link">
+            <a href="{% url 'rental_inventory' %}?filter=all">Back</a>
+        </div>
+
+        {% include 'includes/footer.html' %}
+    </body>
+</html>
