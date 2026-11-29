@@ -17,7 +17,7 @@
 If you wish to just view the site  
 
 2. ``python manage.py runserver``
-3. 4. http://127.0.0.1:8000/
+3. http://127.0.0.1:8000/
 
   
 If you wish to view admin portal  
