@@ -14,10 +14,9 @@
 
         <form method="POST">
             {% csrf_token %}
-
             {{ form.as_p }}
 
-            <button type="submit">Calculate and Turn In</button>
+            <button type="submit">Submit</button>
         </form>
 
         {% if completed %}

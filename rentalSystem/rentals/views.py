@@ -6,15 +6,6 @@ from .models import Equipment, Client, Rental
 def home(request):
     return render(request, 'home.html')
 
-def rental_checkout(request):
-    return render(request, 'rental_checkout.html')
-
-def rental_turnin(request):
-    return render(request, 'rental_turnin.html')
-
-def rental_management(request):
-    return render(request, 'rental_management.html')
-
 # Filter Paths
 def client_information(request):
     filter_by = request.GET.get('filter', 'all')
@@ -42,7 +33,7 @@ def rental_inventory(request):
         equipments = Equipment.objects.all().order_by('rentalPrice')
 
     elif filter_type == 'name':
-        equipments = Equipment.objects.all().order_by('name')
+        equipments = Equipment.objects.all().order_by('-name')
 
     else:
         equipments = Equipment.objects.all()
@@ -180,7 +171,7 @@ def update_customer(request):
 
         if client_email:
             client = get_object_or_404(Client, email=client_email)
-            form = CustomerCreationForm(instance=client)
+            form = ClientCreationForm(instance=client)
         else:
             form = None
 
