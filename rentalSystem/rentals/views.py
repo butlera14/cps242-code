@@ -89,3 +89,6 @@ def update_rental_equipment(request):
         'equipment': equipment,
         'form': form
     })
+
+def create_customer(request):
+    return render(request, 'create_customer.html')
