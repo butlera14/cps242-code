@@ -6,7 +6,7 @@ class EquipmentCreationForm(forms.ModelForm):
         model = Equipment
         fields = ['name', 'itemID', 'rentalPrice', 'stockQuantity']
 
-class ClientCreationForm(forms.ModelForm):
+class CustomerCreationForm(forms.ModelForm):
     class Meta:
         model = Client
         fields = ['name', 'email', 'phone']

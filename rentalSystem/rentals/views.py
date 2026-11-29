@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from .forms import EquipmentCreationForm, ClientCreationForm, RentalCreationForm
+from .forms import EquipmentCreationForm, CustomerCreationForm, RentalCreationForm
 from .models import Equipment, Client, Rental
 
 # Page Requests
@@ -12,11 +12,24 @@ def rental_checkout(request):
 def rental_turnin(request):
     return render(request, 'rental_turnin.html')
 
-def client_information(request):
-    return render(request, 'client_information.html')
-
 def rental_management(request):
     return render(request, 'rental_management.html')
+
+def client_information(request):
+    filter_by = request.GET.get('filter', 'all')
+
+    if filter_by == 'name':
+        clients = Client.objects.all().order_by('name')
+
+    elif filter_by == 'email':
+        clients = Client.objects.all().order_by('email')
+
+    else:
+        clients = Client.objects.all()
+
+    return render(request, 'client_information.html', {
+        'clients': clients
+    })
 
 def rental_inventory(request):
     filter_type = request.GET.get('filter', 'all')
@@ -91,4 +104,22 @@ def update_rental_equipment(request):
     })
 
 def create_customer(request):
-    return render(request, 'create_customer.html')
+    if request.method == 'POST':
+        form = CustomerCreationForm(request.POST)
+
+        if form.is_valid():
+            customer = form.save()
+
+            print("CUSTOMER SAVED:", customer)
+            print("CUSTOMER ID:", customer.pk)
+
+            return redirect('client_information')
+        else:
+            print("FORM ERRORS:", form.errors)
+
+    else:
+        form = CustomerCreationForm()
+
+    return render(request, 'create_customer.html', {
+        'form': form
+    })

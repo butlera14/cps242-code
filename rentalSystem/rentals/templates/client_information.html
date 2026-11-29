@@ -29,9 +29,11 @@
             <tr>
                 <td>{{ client.name }}</td>
                 <td>{{ client.email }}</td>
-                <td>${{ client.phone }}</td>
+                <td>{{ client.phone }}</td>
                 <td>
-                    <form method="POST" action="{% url 'delete_equipment' client.name %}">
+                    {% comment %}
+                    <form method="POST" action="{% url 'delete_customer' client.name %}">
+                    {% endcomment %}
                         {% csrf_token %}
                        <button type="submit"
                             style="all: unset; cursor: pointer;">
