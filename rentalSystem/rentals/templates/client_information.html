@@ -1,0 +1,67 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'assets/styles.css' %}">
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Rental Equipment Inventory</title>
+    </head>
+
+    <body>
+        {% include "includes/header.html" %}
+
+        <h1>Rental Equipment Inventory</h1>
+
+        <div class="link">
+            <a href="{% url 'rental_inventory' %}?filter=all">Default</a>
+            <a href="{% url 'rental_inventory' %}?filter=stockQuantity">Stock</a>
+            <a href="{% url 'rental_inventory' %}?filter=rentalPrice">Price</a>
+            <a href="{% url 'rental_inventory' %}?filter=name">Name</a>
+        </div>
+
+        <table>
+            <tr>
+                <th>Equipment Name</th>
+                <th>Equipment ID</th>
+                <th>Rental Price (per day)</th>
+                <th>Stock Quantity</th>
+                <th>Availability</th>
+            </tr>    
+
+            {% for equipment in equipments %}
+            <tr>
+                <td>{{ equipment.name }}</td>
+                <td>{{ equipment.itemID }}</td>
+                <td>${{ equipment.rentalPrice }}</td>
+                <td>{{ equipment.stockQuantity }}</td>
+                <td>
+                    {% if equipment.stockQuantity > 0 %}
+                        Available
+                    {% else %}
+                        Out of Stock
+                    {% endif %}
+                </td>
+                <td>
+                    <form method="POST" action="{% url 'delete_equipment' equipment.id %}">
+                        {% csrf_token %}
+                       <button type="submit"
+                            style="all: unset; cursor: pointer;">
+                            <img src="{% static 'assets/delete.jpg' %}"
+                                alt="Delete"
+                                style="width: 16px; height: 16px; display: block;">
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <div class="link">
+            <a href="{% url 'create_rental_equipment' %}">Create New Rental Equipment</a>
+            <a href="{% url 'update_rental_equipment' %}">Update Rental Equipment</a>
+        </div>
+
+        {% include "includes/footer.html" %}
+
+    </body>
+</html>

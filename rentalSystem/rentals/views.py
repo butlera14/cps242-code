@@ -2,19 +2,21 @@ from django.shortcuts import render, redirect, get_object_or_404
 from .forms import EquipmentCreationForm, ClientCreationForm, RentalCreationForm
 from .models import Equipment, Client, Rental
 
-
 # Page Requests
 def home(request):
     return render(request, 'home.html')
 
-
 def rental_checkout(request):
     return render(request, 'rental_checkout.html')
-
 
 def rental_turnin(request):
     return render(request, 'rental_turnin.html')
 
+def client_information(request):
+    return render(request, 'client_information.html')
+
+def rental_management(request):
+    return render(request, 'rental_management.html')
 
 def rental_inventory(request):
     filter_type = request.GET.get('filter', 'all')

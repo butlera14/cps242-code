@@ -8,9 +8,9 @@
     <nav>
       <ul style="list-style:none; margin:0; padding:0; display:flex; gap:20px; flex-wrap:wrap;">
         <li><a href="{% url 'home' %}" style="color:#eee; text-decoration:none;">Home</a></li>
-        <li><a href="{% url 'rental_checkout' %}" style="color:#eee; text-decoration:none;">Rental Checkout</a></li> 
-        <li><a href="{% url 'rental_turnin' %}" style="color:#eee; text-decoration:none;">Rental Turn-in</a></li> 
-        <li><a href="{% url 'rental_inventory' %}?filter=all" style="color:#eee; text-decoration:none;">Rental Equipment Inventory</a></li> 
+        <li><a href="{% url 'rental_management' %}?filter=all" style="color:#eee; text-decoration:none;">Rental Management</a></li> 
+        <li><a href="{% url 'rental_inventory' %}?filter=all" style="color:#eee; text-decoration:none;">Rental Equipment Inventory</a></li>
+        <li><a href="{% url 'client_information' %}?filter=all" style="color:#eee; text-decoration:none;">Client Information</a></li>  
         </ul>
     </nav>
 
