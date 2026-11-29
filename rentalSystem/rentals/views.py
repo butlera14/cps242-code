@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from .forms import EquipmentCreationForm, ClientCreationForm, RentalCreationForm
+from .forms import EquipmentCreationForm, ClientCreationForm, RentalCreationForm, RentalTurnInForm
 from .models import Equipment, Client, Rental
 
 # Page Requests
@@ -215,5 +215,38 @@ def rental_checkout(request):
         form = RentalCreationForm()
 
     return render(request, 'rental_checkout.html', {
+        'form': form
+    })
+
+def rental_turnin(request):
+    if request.method == 'POST':
+        form = RentalTurnInForm(request.POST)
+
+        if form.is_valid():
+            rental = form.cleaned_data['rental']
+            return_date = form.cleaned_data['return_date']
+
+            days = max((return_date - rental.rental_date).days, 1)
+
+            total_price = rental.equipment.rentalPrice * days
+
+            rental.return_date = return_date
+            rental.save()
+
+            equipment = rental.equipment
+            equipment.stockQuantity += 1
+            equipment.save()
+
+            return render(request, 'rental_turnin.html', {
+                'form': RentalTurnInForm(),
+                'total_price': total_price,
+                'days': days,
+                'completed': True
+            })
+
+    else:
+        form = RentalTurnInForm()
+
+    return render(request, 'rental_turnin.html', {
         'form': form
     })

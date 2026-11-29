@@ -31,3 +31,42 @@ class RentalCreationForm(forms.ModelForm):
         )
 
         self.fields['client'].queryset = Client.objects.all()
+
+class RentalTurnInForm(forms.Form):
+    rental = forms.ModelChoiceField(
+        queryset=Rental.objects.none(),
+        label='Select Rental'
+    )
+
+    return_date = forms.DateField(
+        label='Return Date',
+        widget=forms.DateInput(attrs={'type': 'date'})
+    )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['rental'].queryset = Rental.objects.filter(
+            return_date__isnull=True
+        ).select_related('client', 'equipment')
+
+        self.fields['rental'].label_from_instance = lambda rental: (
+            f"{rental.client.name} - "
+            f"{rental.equipment.name} - "
+            f"{rental.rental_date}"
+        )
+
+    def clean(self):
+        cleaned_data = super().clean()
+
+        rental = cleaned_data.get('rental')
+        return_date = cleaned_data.get('return_date')
+
+        if rental and return_date:
+            if return_date < rental.rental_date:
+                self.add_error(
+                    'return_date',
+                    'Return date cannot be before checkout date.'
+                )
+
+        return cleaned_data

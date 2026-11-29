@@ -3,7 +3,31 @@
 
 <!DOCTYPE html>
 <html>
-    {% include 'includes/header.html' %}
- 
-    {% include 'includes/footer.html' %}
+    <head>
+        <title>Rental Turn-In</title>
+    </head>
+
+    <body>
+        {% include "includes/header.html" %}
+
+        <h1>Rental Turn-In</h1>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">Calculate and Turn In</button>
+        </form>
+
+        {% if completed %}
+            <h2>Rental Successfully Returned</h2>
+
+            <p>Rental Duration: {{ days }} days</p>
+            <p>Total Rental Price: ${{ total_price }}</p>
+        {% endif %}
+
+        {% include "includes/footer.html" %}
+
+    </body>
 </html>
