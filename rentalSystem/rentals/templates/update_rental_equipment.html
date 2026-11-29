@@ -1,0 +1,66 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'assets/styles.css' %}">
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Update Rental Equipment</title>
+    </head>
+
+    <body>
+        {% include 'includes/header.html' %}
+
+        <h1>Update Rental Equipment Information</h1>
+
+        <form method="GET">
+
+            <label>Select Equipment to Update</label>
+
+            <select name="equipment_id" onchange="this.form.submit()">
+                <option value="">Select Equipment</option>
+                {% for item in equipments %}
+                    <option value="{{ item.id }}"
+                        {% if equipment and equipment.id == item.id %}
+                            selected
+                        {% endif %}>
+
+                        {{ item.name }} - {{ item.itemID }}
+
+                    </option>
+                {% endfor %}
+
+            </select>
+                <button type="submit">Confirm</button>            
+        </form>
+
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            <input type="hidden" name="equipment_id" value="{{ equipment.id }}">
+
+            <label>Update Name of Equipment:</label>
+            {{ form.name }}
+            {{ form.name.errors }}
+
+            <label>Update Item ID:</label>
+            {{ form.itemID }}
+            {{ form.itemID.errors }}
+
+            <label>Update Rental Price (per day):</label>
+            {{ form.rentalPrice }}
+            {{ form.rentalPrice.errors }}
+
+            <label>Update Stock Quantity:</label>
+            {{ form.stockQuantity }}
+            {{ form.stockQuantity.errors }}
+
+            <button type="submit">Save</button>
+        </form>
+
+        <div class="link">
+            <a href="{% url 'rental_inventory' %}?filter=all">Back</a>
+        </div>
+
+        {% include 'includes/footer.html' %}
+    </body>
+</html>

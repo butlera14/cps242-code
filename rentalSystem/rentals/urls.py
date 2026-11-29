@@ -8,4 +8,5 @@ urlpatterns = [
     path('rental_inventory/', views.rental_inventory, name='rental_inventory'),
     path('create_rental_equipment/', views.create_rental_equipment, name='create_rental_equipment'),
     path('delete_equipment/<int:equipment_id>/', views.delete_equipment, name='delete_equipment'),
+    path('update_rental_equipment/', views.update_rental_equipment, name='update_rental_equipment'),
 ]

@@ -58,3 +58,32 @@ def create_rental_equipment(request):
     return render(request, 'create_rental_equipment.html', {
         'form': form
     })
+
+def update_rental_equipment(request):
+    equipments = Equipment.objects.all()
+    equipment = None
+
+    if request.method == 'POST':
+        equipment_id = request.POST.get('equipment_id')
+        equipment = get_object_or_404(Equipment, id=equipment_id)
+
+        form = EquipmentCreationForm(request.POST, instance=equipment)
+
+        if form.is_valid():
+            form.save()
+            return redirect('rental_inventory')
+
+    else:
+        equipment_id = request.GET.get('equipment_id')
+
+        if equipment_id:
+            equipment = get_object_or_404(Equipment, id=equipment_id)
+            form = EquipmentCreationForm(instance=equipment)
+        else:
+            form = None
+
+    return render(request, 'update_rental_equipment.html', {
+        'equipments': equipments,
+        'equipment': equipment,
+        'form': form
+    })
