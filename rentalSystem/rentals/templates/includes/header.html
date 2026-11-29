@@ -8,11 +8,9 @@
     <nav>
       <ul style="list-style:none; margin:0; padding:0; display:flex; gap:20px; flex-wrap:wrap;">
         <li><a href="{% url 'home' %}" style="color:#eee; text-decoration:none;">Home</a></li>
-        {% comment %}
-        <li><a href="{% url 'rental_checkout' %}" style="color:#eee; text-decoration:none;">Rental Checkout</a></li> -->
-        <li><a href="{% url 'rental_turnin' %}" style="color:#eee; text-decoration:none;">Rental Turn-in</a></li> -->
-        <li><a href="{% url 'rental_inventory' %}?filter=all" style="color:#eee; text-decoration:none;">Rental Inventory</a></li> -->
-        {% endcomment %}
+        <li><a href="{% url 'rental_checkout' %}" style="color:#eee; text-decoration:none;">Rental Checkout</a></li> 
+        <li><a href="{% url 'rental_turnin' %}" style="color:#eee; text-decoration:none;">Rental Turn-in</a></li> 
+        <li><a href="{% url 'rental_inventory' %}?filter=all" style="color:#eee; text-decoration:none;">Rental Inventory</a></li> 
         </ul>
     </nav>
 
