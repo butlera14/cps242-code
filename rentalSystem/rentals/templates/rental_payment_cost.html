@@ -1,0 +1,59 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'assets/styles.css' %}">
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Rental Price</title>
+    </head>
+
+    <body>
+        {% include "includes/header.html" %}
+
+        <h1>Rental Price</h1>
+
+        <table>
+            <tr>
+                <th>Client Name</th>
+                <td>{{ rental.client.name }}</td>
+            </tr>
+
+            <tr>
+                <th>Equipment</th>
+                <td>{{ rental.equipment.name }}</td>
+            </tr>
+
+            <tr>
+                <th>Checkout Date</th>
+                <td>{{ rental.rental_date }}</td>
+            </tr>
+
+            <tr>
+                <th>Return Date</th>
+                <td>{{ rental.return_date }}</td>
+            </tr>
+
+            <tr>
+                <th>Rental Duration</th>
+                <td>{{ days }} days</td>
+            </tr>
+
+            <tr>
+                <th>Daily Price</th>
+                <td>${{ rental.equipment.rentalPrice }}</td>
+            </tr>
+
+            <tr>
+                <th>Total Price</th>
+                <td>${{ total_price }}</td>
+            </tr>
+        </table>
+
+        <div class="link">
+            <a href="{% url 'rental_management' %}">Return to Rental Management</a>
+        </div>
+
+        {% include "includes/footer.html" %}
+
+    </body>
+</html>

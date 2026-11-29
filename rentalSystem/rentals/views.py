@@ -227,7 +227,6 @@ def rental_turnin(request):
             return_date = form.cleaned_data['return_date']
 
             days = max((return_date - rental.rental_date).days, 1)
-
             total_price = rental.equipment.rentalPrice * days
 
             rental.return_date = return_date
@@ -237,11 +236,10 @@ def rental_turnin(request):
             equipment.stockQuantity += 1
             equipment.save()
 
-            return render(request, 'rental_turnin.html', {
-                'form': RentalTurnInForm(),
-                'total_price': total_price,
+            return render(request, 'rental_payment_cost.html', {
+                'rental': rental,
                 'days': days,
-                'completed': True
+                'total_price': total_price
             })
 
     else:
