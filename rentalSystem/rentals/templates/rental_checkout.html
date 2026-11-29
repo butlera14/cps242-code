@@ -3,7 +3,39 @@
 
 <!DOCTYPE html>
 <html>
-    {% include 'includes/header.html' %}
+    <head>
+        <title>Rental Checkout</title>
+    </head>
 
-    {% include 'includes/footer.html' %}
+    <body>
+        {% include 'includes/header.html' %}
+
+        <h1>Rental Checkout</h1>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            <label>Select Customer:</label>
+            {{ form.client }}
+            {{ form.client.errors }}
+
+            <label>Select Equipment:</label>
+            {{ form.equipment }}
+            {{ form.equipment.errors }}
+
+            <label>Rental Date:</label>
+            {{ form.rental_date }}
+            {{ form.rental_date.errors }}
+
+            <button type="submit">Submit</button>
+        </form>
+
+        <div class="link">
+            <a href="{% url 'rental_management' %}">Back</a>
+        </div>
+
+        {% include 'includes/footer.html' %}
+    </body>
 </html>

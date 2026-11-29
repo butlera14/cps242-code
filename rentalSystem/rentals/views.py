@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from .forms import EquipmentCreationForm, CustomerCreationForm, RentalCreationForm
+from .forms import EquipmentCreationForm, ClientCreationForm, RentalCreationForm
 from .models import Equipment, Client, Rental
 
 # Page Requests
@@ -15,6 +15,7 @@ def rental_turnin(request):
 def rental_management(request):
     return render(request, 'rental_management.html')
 
+# Filter Paths
 def client_information(request):
     filter_by = request.GET.get('filter', 'all')
 
@@ -50,11 +51,33 @@ def rental_inventory(request):
         'equipments': equipments
     })
 
+def rental_management(request):
+    filter_type = request.GET.get('filter', 'all')
+
+    if filter_type == 'rentalName':
+        rentals = Rental.objects.select_related('equipment', 'client').order_by('equipment__name')
+
+    elif filter_type == 'clientName':
+        rentals = Rental.objects.select_related('equipment', 'client').order_by('client__name')
+
+    elif filter_type == 'checkoutDate':
+        rentals = Rental.objects.select_related('equipment', 'client').order_by('rental_date')
+
+    elif filter_type == 'returnDate':
+        rentals = Rental.objects.select_related('equipment', 'client').order_by('return_date')
+
+    else:
+        rentals = Rental.objects.select_related('equipment', 'client').all()
+
+    return render(request, 'rental_management.html', {
+        'rentals': rentals
+    })
+
 
 # Deletion Paths
 def delete_equipment(request, equipment_id):
     if request.method == 'POST':
-        equipment = Equipment.objects.get(id=equipment_id)
+        equipment = get_object_or_404(Equipment, id=equipment_id)
         equipment.delete()
 
     return redirect('rental_inventory')
@@ -65,6 +88,13 @@ def delete_customer(request, client_email):
         client.delete()
 
     return redirect('client_information')
+
+def delete_rental(request, rental_id):
+    if request.method == 'POST':
+        rental = get_object_or_404(Rental, id=rental_id)
+        rental.delete()
+
+    return redirect('rental_management')
 
 # Paths with Forms
 def create_rental_equipment(request):
@@ -112,7 +142,7 @@ def update_rental_equipment(request):
 
 def create_customer(request):
     if request.method == 'POST':
-        form = CustomerCreationForm(request.POST)
+        form = ClientCreationForm(request.POST)
 
         if form.is_valid():
             customer = form.save()
@@ -125,7 +155,7 @@ def create_customer(request):
             print("FORM ERRORS:", form.errors)
 
     else:
-        form = CustomerCreationForm()
+        form = ClientCreationForm()
 
     return render(request, 'create_customer.html', {
         'form': form
@@ -139,7 +169,7 @@ def update_customer(request):
         original_email = request.POST.get('original_email')
         client = get_object_or_404(Client, email=original_email)
 
-        form = CustomerCreationForm(request.POST, instance=client)
+        form = ClientCreationForm(request.POST, instance=client)
 
         if form.is_valid():
             form.save()
@@ -157,5 +187,33 @@ def update_customer(request):
     return render(request, 'update_customer.html', {
         'clients': clients,
         'client': client,
+        'form': form
+    })
+
+def rental_checkout(request):
+    if request.method == 'POST':
+        form = RentalCreationForm(request.POST)
+
+        if form.is_valid():
+            rental = form.save(commit=False)
+            equipment = rental.equipment
+
+            if equipment.stockQuantity > 0:
+                rental.save()
+
+                equipment.stockQuantity -= 1
+                equipment.save()
+
+                return redirect('rental_management')
+            else:
+                form.add_error(
+                    'equipment',
+                    'This equipment is currently unavailable.'
+                )
+
+    else:
+        form = RentalCreationForm()
+
+    return render(request, 'rental_checkout.html', {
         'form': form
     })

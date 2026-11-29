@@ -3,10 +3,58 @@
 
 <!DOCTYPE html>
 <html>
-    {% include 'includes/header.html' %}
-    <div class="text-container">
-        <h1>Rental Checkout</h1>
-        <p>Welcome to the Rental management page! (implement checkin/checout on here)</p>
-    </div>
-    {% include 'includes/footer.html' %}
+    <head>
+        <title>Rental Information</title>
+    </head>
+
+    <body>
+        {% include "includes/header.html" %}
+
+        <h1>Rental Information</h1>
+
+        <div class="link">
+            <a href="{% url 'rental_management' %}?filter=all">Default</a>
+            <a href="{% url 'rental_management' %}?filter=rentalName">Equipment Name</a>
+            <a href="{% url 'rental_management' %}?filter=clientName">Client Name</a>
+            <a href="{% url 'rental_management' %}?filter=checkoutDate">Checkout Date</a>
+            <a href="{% url 'rental_management' %}?filter=returnDate">Return Date</a>
+        </div>
+
+        <table>
+            <tr>
+                <th>Client Name</th>
+                <th>Equipment Name</th>
+                <th>Checkout Date</th>
+                <th>Turn-in Date</th>
+            </tr>
+
+            {% for rental in rentals %}
+            <tr>
+                <td>{{ rental.client.name }}</td>
+                <td>{{ rental.equipment.name }}</td>
+                <td>{{ rental.rental_date }}</td>
+                <td>{{ rental.return_date }}</td>
+                <td>
+                    <form method="POST" action="{% url 'delete_rental' rental.id %}">
+                        {% csrf_token %}
+                       <button type="submit"
+                            style="all: unset; cursor: pointer;">
+                            <img src="{% static 'assets/delete.jpg' %}"
+                                alt="Delete"
+                                style="width: 16px; height: 16px; display: block;">
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <div class="link">
+            <a href="{% url 'rental_checkout' %}">Checkout a Rental</a>
+            <a href="{% url 'rental_turnin' %}">Turn-in a Rental</a>
+        </div>
+
+        {% include "includes/footer.html" %}
+
+    </body>
 </html>
