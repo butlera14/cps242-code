@@ -19,8 +19,8 @@ If you wish to just view the site
 3. http://127.0.0.1:8000/
 
 If you wish to view admin portal
-2. python manage.py createsuperuser
+2. ``python manage.py createsuperuser``
 3. follow the prompts to make an admin account
-4. python manage.py runserver
+4. ``python manage.py runserver``
 5. http://127.0.0.1:8000/admin/
 6. login with inputted credentials
