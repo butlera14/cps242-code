@@ -44,8 +44,7 @@
                 <td>
                     <form method="POST" action="{% url 'delete_equipment' equipment.id %}">
                         {% csrf_token %}
-                       <button type="submit"
-                            style="all: unset; cursor: pointer;">
+                        <button type="submit" class="trash-button">
                             <img src="{% static 'assets/delete.jpg' %}"
                                 alt="Delete"
                                 style="width: 16px; height: 16px; display: block;">

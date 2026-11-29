@@ -52,7 +52,6 @@ th, td {
   border: 1px solid #333;
   text-align: left;
   white-space: nowrap;
-  color: white;
 }
 
 th {
@@ -133,9 +132,9 @@ button:hover {
 }
 
 .site-container {
-    max-width: 1200px;   
-    margin: 0 auto;     
-    padding: 0 40px;     
+  max-width: 1200px;   
+  margin: 0 auto;     
+  padding: 0 40px;     
 }
 
 .center-img {
@@ -143,4 +142,19 @@ button:hover {
   margin-left: auto;   
   margin-right: auto;
   width: 300px;         
+}
+
+.trash-button {
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.trash-button img {
+  width: 16px;
+  height: 16px;
 }
