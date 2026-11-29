@@ -31,9 +31,7 @@
                 <td>{{ client.email }}</td>
                 <td>{{ client.phone }}</td>
                 <td>
-                    {% comment %}
-                    <form method="POST" action="{% url 'delete_customer' client.name %}">
-                    {% endcomment %}
+                    <form method="POST" action="{% url 'delete_customer' client.email %}">
                         {% csrf_token %}
                        <button type="submit"
                             style="all: unset; cursor: pointer;">
@@ -49,9 +47,7 @@
 
         <div class="link">
             <a href="{% url 'create_customer' %}">Create Client</a>
-            {% comment %}
             <a href="{% url 'update_customer' %}">Update Client Information</a>
-            {% endcomment %}
         </div>
 
         {% include "includes/footer.html" %}

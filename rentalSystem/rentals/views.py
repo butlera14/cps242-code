@@ -59,6 +59,13 @@ def delete_equipment(request, equipment_id):
 
     return redirect('rental_inventory')
 
+def delete_customer(request, client_email):
+    if request.method == 'POST':
+        client = get_object_or_404(Client, email=client_email)
+        client.delete()
+
+    return redirect('client_information')
+
 # Paths with Forms
 def create_rental_equipment(request):
     if request.method == 'POST':
@@ -121,5 +128,34 @@ def create_customer(request):
         form = CustomerCreationForm()
 
     return render(request, 'create_customer.html', {
+        'form': form
+    })
+
+def update_customer(request):
+    clients = Client.objects.all()
+    client = None
+
+    if request.method == 'POST':
+        original_email = request.POST.get('original_email')
+        client = get_object_or_404(Client, email=original_email)
+
+        form = CustomerCreationForm(request.POST, instance=client)
+
+        if form.is_valid():
+            form.save()
+            return redirect('client_information')
+
+    else:
+        client_email = request.GET.get('client_email')
+
+        if client_email:
+            client = get_object_or_404(Client, email=client_email)
+            form = CustomerCreationForm(instance=client)
+        else:
+            form = None
+
+    return render(request, 'update_customer.html', {
+        'clients': clients,
+        'client': client,
         'form': form
     })

@@ -1,0 +1,71 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'assets/styles.css' %}">
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Update Client Information</title>
+    </head>
+
+    <body>
+        {% include 'includes/header.html' %}
+
+        <h1>Update Client Information</h1>
+
+        <form method="GET">
+
+            <label>Select Client to Update</label>
+
+            <select name="client_email" onchange="this.form.submit()">
+                <option value="">Select Customer</option>
+
+                {% for item in clients %}
+                    <option value="{{ item.email }}"
+                        {% if client and client.email == item.email %}
+                            selected
+                        {% endif %}>
+
+                        {{ item.name }} - {{ item.email }}
+
+                    </option>
+                {% endfor %}
+
+            </select>
+
+            <button type="submit">Confirm</button>
+        </form>
+
+
+        {% if form %}
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            <input type="hidden"
+                   name="original_email"
+                   value="{{ client.email }}">
+
+            <label>Name of Client:</label>
+            {{ form.name }}
+            {{ form.name.errors }}
+
+            <label>Email of Client:</label>
+            {{ form.email }}
+            {{ form.email.errors }}
+
+            <label>Phone Number of Client:</label>
+            {{ form.phone }}
+            {{ form.phone.errors }}
+
+            <button type="submit">Save</button>
+        </form>
+        {% endif %}
+
+        <div class="link">
+            <a href="{% url 'client_information' %}?filter=all">Back</a>
+        </div>
+
+        {% include 'includes/footer.html' %}
+    </body>
+</html>

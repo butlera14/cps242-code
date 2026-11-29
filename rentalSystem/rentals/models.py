@@ -11,8 +11,8 @@ class Equipment(models.Model):
  
 class Client (models.Model):
     name = models.CharField(max_length=100)
-    email = models.EmailField()
-    phone = models.CharField(max_length=15)
+    email = models.EmailField(unique=True)
+    phone = models.CharField(max_length=15, unique=True)
 
 class Rental(models.Model):
     client = models.ForeignKey(Client, on_delete=models.CASCADE)
