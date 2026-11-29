@@ -1,3 +1,6 @@
 from django.contrib import admin
+from .models import Equipment, Client, Rental
 
-# Register your models here.
+admin.site.register(Equipment)
+admin.site.register(Client)
+admin.site.register(Rental)
